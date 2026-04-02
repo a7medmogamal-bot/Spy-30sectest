@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Spy&amp;30sec</title>
+    <link rel="stylesheet" href="./style.css">
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+    <meta name="theme-color" content="#030014">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="description" content="FOOTBALL SPY - لعبة تخمين الجاسوس في عالم كرة القدم">
+    <title>FOOTBALL SPY | لعبة الجاسوس</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="animated-bg">
+        <div class="moving-gradient"></div>
+        <div class="floating-balls">
+            <div class="ball ball1"></div>
+            <div class="ball ball2"></div>
+            <div class="ball ball3"></div>
+            <div class="ball ball4"></div>
+            <div class="ball ball5"></div>
+        </div>
+    </div>
+
+    <div class="app-wrapper">
+        <!-- شاشة التحميل -->
+        <div id="loadingScreen" class="screen loading-screen">
+            <div class="loading-content">
+                <div class="football-loader">
+                    <i class="fas fa-futbol"></i>
+                </div>
+                <h2>FOOTBALL SPY</h2>
+                <div class="loader-bar">
+                    <div class="loader-progress"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- شاشة الترحيب -->
+        <div id="splashScreen" class="screen">
+            <div class="splash-content">
+                <div class="app-logo">
+                    <div class="logo-circle">
+                        <i class="fas fa-user-secret"></i>
+                        <i class="fas fa-futbol logo-ball"></i>
+                    </div>
+                    <h1>FOOTBALL <span>SPY</span></h1>
+                </div>
+                <p class="tagline">خمن الجاسوس واكتشف اللاعب السري</p>
+                <button class="btn-primary btn-large" id="startBtn">
+                    <i class="fas fa-play"></i>
+                    ابدأ اللعبة
+                </button>
+                <button class="btn-secondary btn-large" id="aboutBtn" style="margin-top: 15px;">
+                    <i class="fas fa-info-circle"></i>
+                    من نحن
+                </button>
+                <div class="version">الإصدار 3.0</div>
+            </div>
+        </div>
+
+        <!-- شاشة من نحن (بوب أب داخلي) -->
+        <div id="aboutOverlay" class="popup-overlay" style="display: none;">
+            <div class="popup-card about-card">
+                <div class="popup-icon">
+                    <i class="fas fa-code"></i>
+                </div>
+                <h3 style="margin-bottom: 15px; font-size: 24px;">من نحن</h3>
+                <div class="about-content">
+                    <p><i class="fas fa-laptop-code"></i> المبرمج: <strong>AHMED MOHAMED GAMAL</strong></p>
+                    <p><i class="fas fa-lightbulb"></i> فكرة ومساعدة: <strong>AHMED MOHAMED AHMED ABDULLAH</strong></p>
+                </div>
+                <button id="closeAboutBtn" class="btn-primary" style="margin-top: 20px;">تمام</button>
+            </div>
+        </div>
+
+        <!-- شاشة اختيار الطور -->
+        <div id="modeScreen" class="screen">
+            <div class="screen-header">
+                <h2>اختر طور اللعب</h2>
+                <p>اختر التحدي الذي تريد خوضه</p>
+            </div>
+            <div class="mode-cards">
+                <div class="mode-card" data-mode="guess">
+                    <div class="mode-icon">
+                        <i class="fas fa-user-secret"></i>
+                    </div>
+                    <h3>تخمين اللاعب</h3>
+                    <p>خمن الجاسوس واكتشف اللاعب السري</p>
+                    <div class="mode-badge">جماعي</div>
+                </div>
+                <div class="mode-card" data-mode="auction">
+                    <div class="mode-icon">
+                        <i class="fas fa-gavel"></i>
+                    </div>
+                    <h3>تحدي المزاد</h3>
+                    <p>مزاد وتحدي الـ30 ثانية</p>
+                    <div class="mode-badge">مثير</div>
+                </div>
+                <div class="mode-card" data-mode="vs1">
+                    <div class="mode-icon">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <h3>تخمين لاعب 1VS1</h3>
+                    <p>تحدي مباشر بين لاعبين</p>
+                    <div class="mode-badge">ثنائي</div>
+                </div>
+            </div>
+            <button class="btn-back" id="backFromModeBtn">
+                <i class="fas fa-arrow-right"></i>
+                رجوع
+            </button>
+        </div>
+
+        <!-- شاشة إعداد اللاعبين -->
+        <div id="setupScreen" class="screen">
+            <div class="screen-header">
+                <h2 id="setupTitle">إعداد اللاعبين</h2>
+                <p id="setupSubtitle">أضف أسماء اللاعبين (3 على الأقل)</p>
+            </div>
+            <div class="setup-card">
+                <div class="players-input-container">
+                    <div id="playersList" class="players-list"></div>
+                    <div class="add-player-row">
+                        <input type="text" id="newPlayerName" placeholder="اسم اللاعب" maxlength="20" autocomplete="off">
+                        <button id="addPlayerBtn" class="btn-secondary">
+                            <i class="fas fa-plus"></i>
+                            إضافة
+                        </button>
+                    </div>
+                </div>
+                <div class="spies-config" id="spiesConfig" style="display: none;">
+                    <div class="config-label">
+                        <i class="fas fa-mask"></i>
+                        <span>عدد الجواسيس</span>
+                    </div>
+                    <div class="spies-counter">
+                        <button id="decrementSpies" class="counter-btn" disabled>−</button>
+                        <span id="spiesCount">1</span>
+                        <button id="incrementSpies" class="counter-btn">+</button>
+                    </div>
+                    <p class="config-hint" id="spiesHint"></p>
+                </div>
+                <button id="nextToGameBtn" class="btn-primary btn-block" disabled>
+                    <i class="fas fa-arrow-left"></i>
+                    ابدأ اللعبة
+                </button>
+                <button class="btn-back" id="backFromSetupBtn">
+                    <i class="fas fa-arrow-right"></i>
+                    رجوع
+                </button>
+            </div>
+        </div>
+
+        <!-- شاشة إعداد 1VS1 -->
+        <div id="setup1v1Screen" class="screen">
+            <div class="screen-header">
+                <h2>مواجهة 1VS1</h2>
+                <p>أدخل اسمي اللاعبين</p>
+            </div>
+            <div class="setup-card">
+                <div class="players-input-container">
+                    <div class="vs-input-group">
+                        <label><i class="fas fa-user"></i> اللاعب الأول</label>
+                        <input type="text" id="player1Name" placeholder="اسم اللاعب الأول" maxlength="20" autocomplete="off">
+                    </div>
+                    <div class="vs-input-group">
+                        <label><i class="fas fa-user"></i> اللاعب الثاني</label>
+                        <input type="text" id="player2Name" placeholder="اسم اللاعب الثاني" maxlength="20" autocomplete="off">
+                    </div>
+                </div>
+                <button id="start1v1Btn" class="btn-primary btn-block" disabled>
+                    <i class="fas fa-arrow-left"></i>
+                    ابدأ المواجهة
+                </button>
+                <button class="btn-back" id="backFrom1v1Btn">
+                    <i class="fas fa-arrow-right"></i>
+                    رجوع
+                </button>
+            </div>
+        </div>
+
+        <!-- شاشة الكود السري -->
+        <div id="codeScreen" class="screen">
+            <div class="code-container">
+                <div class="code-header">
+                    <div class="player-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="player-name-display" id="codePlayerName"></div>
+                    <div class="code-instruction">هذا هو الكود السري الخاص بك</div>
+                </div>
+                <div class="code-display-area">
+                    <div class="secret-code-large" id="secretCodeDisplay">--</div>
+                    <div class="code-hint">أظهر هذا الكود لصاحب التليفون للتأكيد</div>
+                </div>
+                <div class="code-verify-area">
+                    <div class="code-box">
+                        <input type="text" id="secretCodeInput" maxlength="2" placeholder="أدخل الكود" class="code-input" autocomplete="off">
+                        <button id="confirmCodeBtn" class="btn-primary">تأكيد</button>
+                    </div>
+                </div>
+                <div class="player-counter" id="playerCounter"></div>
+            </div>
+        </div>
+
+        <!-- شاشة الأسئلة الدورية -->
+        <div id="questionScreen" class="screen">
+            <div class="question-container">
+                <div class="question-header-card">
+                    <div class="question-turn-badge">
+                        <i class="fas fa-comment-dots"></i>
+                        <span>دور السؤال</span>
+                    </div>
+                    <div class="question-player-name" id="questionPlayerName"></div>
+                    <div class="question-target-info" id="questionTargetInfo"></div>
+                    <p class="question-instruction">يسأل في الواقع ويسجل الإجابة</p>
+                </div>
+                <div class="question-actions">
+                    <button id="nextQuestionBtn" class="btn-primary btn-large">
+                        <i class="fas fa-check-circle"></i>
+                        تم السؤال - التالي
+                    </button>
+                </div>
+                <div class="question-progress" id="questionProgress"></div>
+            </div>
+        </div>
+
+        <!-- شاشة الأسئلة الإضافية -->
+        <div id="extraQuestionScreen" class="screen">
+            <div class="question-container">
+                <div class="question-header-card extra-header-card">
+                    <div class="question-turn-badge extra-badge">
+                        <i class="fas fa-plus-circle"></i>
+                        <span>أسئلة إضافية</span>
+                    </div>
+                    <div class="question-player-name" id="extraPlayerName"></div>
+                    <p class="question-instruction">هل تريد سؤال أحد اللاعبين مرة أخرى؟</p>
+                </div>
+                <div id="extraPlayersList" class="extra-players-grid"></div>
+                <div class="extra-actions">
+                    <button id="skipExtraBtn" class="btn-secondary">
+                        <i class="fas fa-forward"></i>
+                        لا، تخطى
+                    </button>
+                </div>
+                <div class="question-progress" id="extraProgress"></div>
+            </div>
+        </div>
+
+        <!-- شاشة عداد 5 ثواني قبل ظهور الجاسوس -->
+        <div id="revealSpyTimerScreen" class="screen">
+            <div class="timer-container-center">
+                <div class="reveal-spy-icon">
+                    <i class="fas fa-user-secret"></i>
+                </div>
+                <div class="reveal-timer-display" id="revealTimerDisplay">5</div>
+                <p>سيتم كشف الجاسوس خلال...</p>
+            </div>
+        </div>
+
+        <!-- شاشة ظهور اسم الجاسوس -->
+        <div id="revealSpyScreen" class="screen">
+            <div class="reveal-spy-container">
+                <div class="spy-reveal-icon">
+                    <i class="fas fa-mask"></i>
+                </div>
+                <h2>الجاسوس هو...</h2>
+                <div class="spy-name-large" id="spyNameDisplay"></div>
+                <button id="nextToGuessBtn" class="btn-primary btn-large">
+                    <i class="fas fa-arrow-left"></i>
+                    التالي - مرحلة التخمين
+                </button>
+            </div>
+        </div>
+
+        <!-- شاشة التخمين (الشك في الجاسوس) -->
+        <div id="accuseScreen" class="screen">
+            <div class="accuse-container">
+                <div class="accuse-header">
+                    <div class="accuse-icon">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <div class="accuse-player-name" id="accusePlayerName"></div>
+                    <p>من تشك بأنه الجاسوس؟</p>
+                </div>
+                <div id="accuseList" class="accuse-list-grid"></div>
+                <div class="accuse-progress" id="accuseProgress"></div>
+            </div>
+        </div>
+
+        <!-- شاشة تخمين الجاسوس للاعب كرة القدم -->
+        <div id="spyGuessScreen" class="screen">
+            <div class="spy-guess-container">
+                <div class="spy-guess-header">
+                    <div class="spy-icon">
+                        <i class="fas fa-mask"></i>
+                    </div>
+                    <h3>اختر اللاعب السري</h3>
+                    <p>اختر لاعب كرة القدم الذي تعتقد أنه كان مخفياً عنك</p>
+                </div>
+                <div id="spyGuessList" class="players-grid"></div>
+            </div>
+        </div>
+
+        <!-- شاشة النتائج -->
+        <div id="resultScreen" class="screen">
+            <div class="result-container">
+                <div class="result-header">
+                    <div class="trophy-icon">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <h2>نتائج الجولة</h2>
+                    <p>النتائج النهائية لهذه الجولة</p>
+                </div>
+                <div id="scoresList" class="scores-list"></div>
+                <div class="result-actions">
+                    <button id="newRoundBtn" class="btn-primary">
+                        <i class="fas fa-redo-alt"></i>
+                        دور جديد
+                    </button>
+                    <button id="changeModeBtn" class="btn-secondary">
+                        <i class="fas fa-exchange-alt"></i>
+                        تغيير الطور
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- شاشة المزاد -->
+        <div id="auctionScreen" class="screen">
+            <div class="auction-container">
+                <div class="auction-header">
+                    <div class="auction-icon">
+                        <i class="fas fa-gavel"></i>
+                    </div>
+                    <h3>تحدي المزاد</h3>
+                </div>
+                
+                <div class="auction-question-card">
+                    <div class="question-label">
+                        <i class="fas fa-question-circle"></i>
+                        <span>السؤال</span>
+                    </div>
+                    <div id="auctionQuestion" class="auction-question"></div>
+                </div>
+                
+                <div class="bidder-card" id="bidderCard">
+                    <div class="bidder-label">
+                        <i class="fas fa-trophy"></i>
+                        <span>صاحب أعلى مزايدة</span>
+                    </div>
+                    <select id="winnerSelect" class="winner-select"></select>
+                    <div class="bidder-label">
+                        <i class="fas fa-hashtag"></i>
+                        <span>الرقم المزايد عليه</span>
+                    </div>
+                    <input type="number" id="bidNumber" placeholder="أدخل الرقم" class="bid-input">
+                    
+                    <!-- مؤقت يدوي اختياري -->
+                    <div class="custom-timer-section">
+                        <div class="bidder-label">
+                            <i class="fas fa-hourglass-half"></i>
+                            <span>مدة المؤقت (ثانية)</span>
+                        </div>
+                        <div class="timer-presets">
+                            <button class="timer-preset-btn" data-time="10">10</button>
+                            <button class="timer-preset-btn" data-time="15">15</button>
+                            <button class="timer-preset-btn" data-time="20">20</button>
+                            <button class="timer-preset-btn" data-time="25">25</button>
+                            <button class="timer-preset-btn" data-time="30" class="active">30</button>
+                            <button class="timer-preset-btn" data-time="45">45</button>
+                            <button class="timer-preset-btn" data-time="60">60</button>
+                        </div>
+                        <input type="number" id="customTimerInput" placeholder="أو أدخل رقم مخصص" min="5" max="120" class="timer-custom-input">
+                    </div>
+                    
+                    <button id="startAuctionBtn" class="btn-primary btn-block">
+                        <i class="fas fa-play"></i>
+                        يلا بينا
+                    </button>
+                </div>
+                
+                <div id="readyTimerCard" class="ready-timer-card" style="display: none;">
+                    <div class="ready-label">
+                        <i class="fas fa-hourglass-start"></i>
+                        <span>استعداد</span>
+                    </div>
+                    <div id="readyTimerDisplay" class="ready-timer-display">3</div>
+                </div>
+                
+                <div id="mainTimerCard" class="timer-card" style="display: none;">
+                    <div class="timer-label">
+                        <i class="fas fa-clock"></i>
+                        <span>الوقت المتبقي</span>
+                    </div>
+                    <div id="countdownTimer" class="timer-display">30</div>
+                    <div class="timer-buttons">
+                        <button id="pauseTimerBtn" class="timer-btn">
+                            <i class="fas fa-pause"></i>
+                            إيقاف
+                        </button>
+                        <button id="skipTimerBtn" class="timer-btn">
+                            <i class="fas fa-forward"></i>
+                            تخطي
+                        </button>
+                    </div>
+                </div>
+                
+                <div id="verificationPanel" class="verification-card" style="display: none;">
+                    <div class="verification-icon">
+                        <i class="fas fa-question-circle"></i>
+                    </div>
+                    <p id="verificationText"></p>
+                    <div class="verification-buttons">
+                        <button id="verifyYesBtn" class="btn-primary">آه، صحيح</button>
+                        <button id="verifyNoBtn" class="btn-secondary">لأ، خطأ</button>
+                    </div>
+                </div>
+                
+                <button class="btn-back" id="backFromAuctionBtn">
+                    <i class="fas fa-arrow-right"></i>
+                    رجوع
+                </button>
+            </div>
+        </div>
+
+        <!-- شاشات 1VS1 -->
+        <div id="code1v1Screen" class="screen">
+            <div class="code-container">
+                <div class="code-header">
+                    <div class="player-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="player-name-display" id="code1v1PlayerName"></div>
+                    <div class="code-instruction">هذا هو الكود السري الخاص بك</div>
+                </div>
+                <div class="code-display-area">
+                    <div class="secret-code-large" id="secretCode1v1Display">--</div>
+                    <div class="code-hint">أظهر هذا الكود لصاحب التليفون للتأكيد</div>
+                </div>
+                <div class="code-verify-area">
+                    <div class="code-box">
+                        <input type="text" id="secretCode1v1Input" maxlength="2" placeholder="أدخل الكود" class="code-input" autocomplete="off">
+                        <button id="confirmCode1v1Btn" class="btn-primary">تأكيد</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="showPlayer1v1Screen" class="screen">
+            <div class="player-reveal-container">
+                <div class="reveal-header">
+                    <div class="reveal-icon">
+                        <i class="fas fa-futbol"></i>
+                    </div>
+                    <div class="reveal-player-name" id="revealPlayerName"></div>
+                </div>
+                <div class="player-card">
+                    <div class="player-card-label" id="playerCardLabel">ده لاعب كرة القدم الخاص ب</div>
+                    <div class="player-card-name" id="playerCardName"></div>
+                </div>
+                <button id="nextToSecondPlayerBtn" class="btn-primary btn-large">
+                    <i class="fas fa-arrow-left"></i>
+                    التالي
+                </button>
+            </div>
+        </div>
+
+        <div id="finalGuess1v1Screen" class="screen">
+            <div class="final-guess-container">
+                <div class="final-guess-header">
+                    <div class="final-guess-icon">
+                        <i class="fas fa-question-circle"></i>
+                    </div>
+                    <h3>السؤال النهائي</h3>
+                    <p>مين وصل للاعب الخاص بيه؟</p>
+                </div>
+                <div id="finalGuessOptions" class="final-guess-options"></div>
+            </div>
+        </div>
+
+        <!-- البوب أب -->
+        <div id="popupOverlay" class="popup-overlay">
+            <div class="popup-card">
+                <div class="popup-icon">
+                    <i class="fas fa-info-circle"></i>
+                </div>
+                <p id="popupMessage"></p>
+                <button id="popupCloseBtn" class="btn-primary">تمام</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+    <script  src="./script.js"></script>
+
+  </body>
+  
+</html>
